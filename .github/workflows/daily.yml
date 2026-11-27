@@ -1,0 +1,97 @@
+name: Daily Classic Train Short
+
+on:
+  schedule:
+    - cron: "37 9 * * *"   # 14:37 Pakistan time, every day
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "Episode seed (blank = today's date)"
+        required: false
+      upload:
+        description: "Upload to YouTube (needs YT_* secrets)"
+        type: boolean
+        default: true
+
+env:
+  CHUNKS: 6          # parallel render jobs
+  WIDTH: 720
+  HEIGHT: 1280
+  SAMPLES: 12
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      seed: ${{ steps.s.outputs.seed }}
+    steps:
+      - id: s
+        run: |
+          SEED="${{ github.event.inputs.seed }}"
+          [ -z "$SEED" ] && SEED=$(TZ=Asia/Karachi date +%Y%m%d)
+          echo "seed=$SEED" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: System libs for bpy
+        run: sudo apt-get update && sudo apt-get install -y libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+      - run: pip install -r requirements.txt
+      - name: Render chunk
+        run: |
+          TOTAL=432
+          PER=$(( (TOTAL + CHUNKS - 1) / CHUNKS ))
+          START=$(( ${{ matrix.chunk }} * PER + 1 ))
+          END=$(( START + PER - 1 ))
+          python render.py --seed ${{ needs.plan.outputs.seed }} --start $START --end $END \
+            --out frames --width $WIDTH --height $HEIGHT --samples $SAMPLES
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk }}
+          path: frames/
+          retention-days: 2
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install numpy scipy google-api-python-client google-auth
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - name: Build video
+        run: python make_video.py --seed ${{ needs.plan.outputs.seed }} --frames frames --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ needs.plan.outputs.seed }}
+          path: |
+            out/*.mp4
+            out/metadata.json
+          retention-days: 30
+      - name: Upload to YouTube
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.upload == 'true' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$YT_REFRESH_TOKEN" ]; then echo "No YouTube secrets set - skipping upload"; exit 0; fi
+          python upload_youtube.py --video out/classic_train_${{ needs.plan.outputs.seed }}.mp4 --meta out/metadata.json
