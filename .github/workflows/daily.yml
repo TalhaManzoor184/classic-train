@@ -13,8 +13,11 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: write
+
 env:
-  CHUNKS: 6          # parallel render jobs
+  CHUNKS: 8          # parallel render jobs
   WIDTH: 720
   HEIGHT: 1280
   SAMPLES: 12
@@ -38,7 +41,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -86,6 +89,19 @@ jobs:
             out/*.mp4
             out/metadata.json
           retention-days: 30
+      - name: Save to 'videos' branch (easy download from GitHub / phone)
+        run: |
+          SEED=${{ needs.plan.outputs.seed }}
+          mkdir -p /tmp/v && cp out/*.mp4 out/metadata.json /tmp/v/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin videos; then
+            git checkout -B videos FETCH_HEAD
+          else
+            git checkout --orphan videos && git rm -rfq --cached . && git clean -fdq -e frames -e out
+          fi
+          mkdir -p "$SEED" && cp /tmp/v/* "$SEED/"
+          git add "$SEED" && git commit -qm "Short $SEED" && git push origin videos
       - name: Upload to YouTube
         if: ${{ github.event_name == 'schedule' || github.event.inputs.upload == 'true' }}
         env:

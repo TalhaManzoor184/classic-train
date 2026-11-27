@@ -37,9 +37,9 @@ python make_video.py --seed 7 --frames frames --out out
 ## GitHub Actions
 
 `.github/workflows/daily.yml` runs daily at 14:37 PKT (and on manual
-dispatch with an optional seed). It splits the 432 frames over 6 parallel
+dispatch with an optional seed). It splits the 432 frames over 8 parallel
 jobs, then assembles the video. The mp4 + `metadata.json` (title,
-description, tags) are kept as a workflow artifact for 30 days.
+description, tags) are committed to the `videos` branch (one folder per seed) and also kept as a workflow artifact for 30 days.
 
 ### YouTube auto-upload (optional)
 
