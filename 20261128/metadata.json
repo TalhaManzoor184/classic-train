@@ -1,0 +1,34 @@
+{
+  "title": "Diesel Train vs Rollercoaster Railway Track 🚂 Will it make it? 🚂 #shorts",
+  "description": "Diesel Train tries to cross a rollercoaster railway track! Will it make it? 🚆\n\nFully 3D animated train simulation. New video every day — subscribe for more!\n\n#shorts #train #railway #trainsimulator #bumpytrack #indianrailways",
+  "tags": [
+    "train",
+    "train video",
+    "railway",
+    "bumpy track",
+    "train simulator",
+    "indian railways",
+    "train crossing",
+    "3d train",
+    "train animation",
+    "shorts",
+    "diesel train",
+    "rollercoaster railway track"
+  ],
+  "categoryId": "20",
+  "config": {
+    "seed": 20261128,
+    "style": "rollercoaster",
+    "loco": "wdm_red",
+    "livery": "icf_blue",
+    "env": "green_fields",
+    "n_coaches": 8,
+    "speed": 14.561121206280752,
+    "amp": 1.553211788713152,
+    "wavelength": 32.36733246118902,
+    "phase": 0.3572284055499668,
+    "horn_at": 12.4,
+    "hook": "Will it make it? 🚂",
+    "tree_seed": 100493
+  }
+}
