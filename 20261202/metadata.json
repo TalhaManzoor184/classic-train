@@ -1,0 +1,34 @@
+{
+  "title": "Steam Engine vs Broken Railway Track 🚂 Wait for the end... 😮 #shorts",
+  "description": "Steam Engine tries to cross a broken railway track! Will it make it? 🚆\n\nFully 3D animated train simulation. New video every day — subscribe for more!\n\n#shorts #train #railway #trainsimulator #bumpytrack #indianrailways",
+  "tags": [
+    "train",
+    "train video",
+    "railway",
+    "bumpy track",
+    "train simulator",
+    "indian railways",
+    "train crossing",
+    "3d train",
+    "train animation",
+    "shorts",
+    "steam engine",
+    "broken railway track"
+  ],
+  "categoryId": "20",
+  "config": {
+    "seed": 20261202,
+    "style": "big_dip",
+    "loco": "steam_black",
+    "livery": "vintage_green",
+    "env": "desert",
+    "n_coaches": 6,
+    "speed": 15.186125106700121,
+    "amp": 0.9059581444492596,
+    "wavelength": 27.6905066571632,
+    "phase": 0.2269471804255137,
+    "horn_at": 0.6,
+    "hook": "Wait for the end... 😮",
+    "tree_seed": 158457
+  }
+}
