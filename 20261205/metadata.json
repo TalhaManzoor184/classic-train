@@ -1,0 +1,34 @@
+{
+  "title": "Diesel Train vs Bumpy Railway Track 🚂 Train vs bumpy track #shorts",
+  "description": "Diesel Train tries to cross a bumpy railway track! Will it make it? 🚆\n\nFully 3D animated train simulation. New video every day — subscribe for more!\n\n#shorts #train #railway #trainsimulator #bumpytrack #indianrailways",
+  "tags": [
+    "train",
+    "train video",
+    "railway",
+    "bumpy track",
+    "train simulator",
+    "indian railways",
+    "train crossing",
+    "3d train",
+    "train animation",
+    "shorts",
+    "diesel train",
+    "bumpy railway track"
+  ],
+  "categoryId": "20",
+  "config": {
+    "seed": 20261205,
+    "style": "waves",
+    "loco": "wdp_orange",
+    "livery": "maroon_classic",
+    "env": "green_fields",
+    "n_coaches": 5,
+    "speed": 15.545803779974886,
+    "amp": 1.175402792617479,
+    "wavelength": 32.99405356349636,
+    "phase": 1.158695772879037,
+    "horn_at": 12.4,
+    "hook": "Train vs bumpy track",
+    "tree_seed": 687846
+  }
+}
