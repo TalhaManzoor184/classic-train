@@ -1,0 +1,34 @@
+{
+  "title": "Steam Engine vs Zigzag Railway Track 🚂 Bumpy track challenge! #shorts",
+  "description": "Steam Engine tries to cross a zigzag railway track! Will it make it? 🚆\n\nFully 3D animated train simulation. New video every day — subscribe for more!\n\n#shorts #train #railway #trainsimulator #bumpytrack #indianrailways",
+  "tags": [
+    "train",
+    "train video",
+    "railway",
+    "bumpy track",
+    "train simulator",
+    "indian railways",
+    "train crossing",
+    "3d train",
+    "train animation",
+    "shorts",
+    "steam engine",
+    "zigzag railway track"
+  ],
+  "categoryId": "20",
+  "config": {
+    "seed": 20261209,
+    "style": "zigzag",
+    "loco": "steam_black",
+    "livery": "maroon_classic",
+    "env": "sunset_plains",
+    "n_coaches": 7,
+    "speed": 15.736335033027723,
+    "amp": 0.9172064694704202,
+    "wavelength": 24.88283126155328,
+    "phase": 4.674184926561894,
+    "horn_at": 12.4,
+    "hook": "Bumpy track challenge!",
+    "tree_seed": 241298
+  }
+}
